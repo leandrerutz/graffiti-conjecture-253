@@ -1,0 +1,143 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=.72in,bottom=.70in,left=.98in,right=.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={A counterexample to Graffiti.pc Conjecture 253 on total domination},pdfauthor={Leandre Rutz}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\mdeg}{m}
+\title{A counterexample to Graffiti.pc Conjecture 253\\ on total domination}
+\author{Leandre Rutz}
+\date{2 December 2026}
+
+\begin{document}
+\begin{center}
+{\LARGE A counterexample to Graffiti.pc Conjecture 253\\[3pt] on total domination\par}
+\vspace{10pt}
+{\large Leandre Rutz\par}
+\vspace{4pt}
+2 December 2026
+\end{center}
+\begin{abstract}
+A conjecture recorded in \emph{Written on the Wall II} asserts that the total
+domination number of a connected graph of girth at least five exceeds its
+smallest modal degree. We give a connected graph on twenty vertices with
+girth five, unique modal degree five, and total domination number five.
+Its unique minimum total dominating set induces a path. The adjacency table
+gives a certificate for each of these assertions.
+\end{abstract}
+
+\section{The proposed bound}
+Let \(G\) be a finite simple connected graph with at least two vertices.
+Write \(N(v)\) for the open neighborhood of \(v\). A set \(D\subseteq V(G)\)
+is a \emph{total dominating set} if \(N(v)\cap D\ne\varnothing\) for
+every vertex \(v\), including those in \(D\). The least size of such a set
+is \(\gamma_t(G)\). Let \(\mdeg(G)\) be the smallest degree among those
+attaining the highest frequency in the degree sequence. The girth of \(G\)
+is the length of its shortest cycle.
+
+On 23 February 2007, Graffiti.pc Conjecture 253 was announced in
+DeLaVi\~na's \emph{Written on the Wall II}~\cite{wow}. It proposes that
+every simple connected graph of girth at least five satisfies
+\begin{equation}\label{eq:bound}
+             \gamma_t(G)\ \ge\ 1+\mdeg(G).
+\end{equation}
+The catalogue credits Desormeaux and Henning with a proof for girth at
+least seven and cites their paper on lower bounds for total
+domination~\cite{dh}. The example below falls at the lower endpoint of the
+conjectured range.
+
+\begin{theorem}\label{thm:main}
+There exists a connected graph \(G\) on twenty vertices and thirty-two edges
+with girth five for which \(\gamma_t(G)=\mdeg(G)=5\). In particular,
+\eqref{eq:bound} fails.
+\end{theorem}
+
+\section{A certificate on twenty vertices}
+Take \(V(G)=\{0,\ldots,19\}\) with the open neighborhoods given in
+Table~\ref{tab:graph}. The last column of each half counts the vertices at
+distance exactly two from \(v\), denoted by \(s(v)\). It can be checked
+row by row by taking the union of the neighbors' rows and deleting
+\(v\) and \(N(v)\).
+
+\begin{center}
+\refstepcounter{table}\label{tab:graph}
+{\small Table \thetable. Open neighborhoods and distance-two counts.}\par\smallskip
+\begin{tabular}{@{}r l r@{\hspace{2.1em}}r l r@{}}
+\toprule
+\(v\)&\(N(v)\)&\(s(v)\)&\(v\)&\(N(v)\)&\(s(v)\)\\
+\midrule
+0&1, 6, 7, 8, 9&11&10&1, 18&7\\
+1&0, 2, 5, 10, 11&12&11&1, 15, 17&9\\
+2&1, 3, 12, 13, 14&12&12&2&4\\
+3&2, 4, 6, 15, 16&12&13&2, 8, 18&10\\
+4&3, 5, 17, 18, 19&11&14&2, 9, 17&10\\
+5&1, 4&8&15&3, 9, 11&9\\
+6&0, 3&8&16&3, 8&7\\
+7&0&4&17&4, 8, 11, 14&11\\
+8&0, 13, 16, 17&10&18&4, 9, 10, 13&10\\
+9&0, 14, 15, 18&11&19&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The vertices \(0,1,2,3,4\) induce a path, and every other vertex has a
+neighbor on it. Hence \(G\) is connected and \(D=\{0,1,2,3,4\}\) totally
+dominates \(G\). The frequencies of degrees \(1,2,3,4,5\) are
+\(3,4,4,4,5\), respectively. The degrees sum to 64, so \(G\) has 32 edges
+and its unique modal degree is five.
+
+For the girth, Table~\ref{tab:graph} gives \(\sum_v s(v)=180\) ordered
+pairs at distance two. Each such pair is joined by a two-edge walk with
+distinct endpoints. Counting these walks by their middle vertex gives
+\[
+  \sum_{v\in V(G)} d(v)(d(v)-1)
+  =4(2\cdot1)+4(3\cdot2)+4(4\cdot3)+5(5\cdot4)=180,
+\]
+where \(d(v)=|N(v)|\). Equality of the two counts implies that every walk
+counted has endpoints at distance two and each such ordered pair occurs
+once. A triangle would give adjacent endpoints, and a four-cycle would
+give two walks with the same endpoints. The cycle \(0,1,2,3,6,0\)
+therefore has minimum length, proving that the girth is five.
+
+Finally, leaves \(7,12,19\) force their respective neighbors \(0,2,4\)
+into every total dominating set. To dominate \(0\) and \(4\), the set must
+also meet \(N(0)\) and \(N(4)\). These neighborhoods are disjoint, and
+neither contains \(0,2,4\). This forces two more vertices, so
+\(\gamma_t(G)\ge 5\). The path \(D\) attains this bound.
+\end{proof}
+
+The minimum set is unique. Write any size-five solution as
+\(\{0,2,4,x,y\}\) with \(x\in N(0)\) and \(y\in N(4)\).
+To dominate vertex \(2\), one must have \(x=1\) or \(y=3\).
+In the first case vertex \(16\), with neighbors \(3,8\), forces \(y=3\).
+In the second case vertex \(10\), with neighbors \(1,18\), forces \(x=1\).
+Thus the only solution is \(D\).
+
+\paragraph{Status and provenance.}
+The catalogue entry consulted on 2 December 2026 listed Conjecture 253 as
+open. A search of scholarly papers, arXiv preprints, and public graph
+counterexample collections located no earlier disproof of the stated bound.
+OpenAI's ChatGPT (Codex) constructed the example by computational search,
+verified its invariants independently from the edge list, and assisted
+in preparing the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{wow}
+E. DeLaVi\~na,
+\emph{Written on the Wall II: Conjectures of Graffiti.pc},
+University of Houston--Downtown, Conjecture 253 (23 February 2007),
+p.~147 of the \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=147}{archived catalogue}.
+\href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html}{Online catalogue}.
+
+\bibitem{dh}
+W. J. Desormeaux and M. A. Henning,
+Lower bounds on the total domination number of a graph,
+\emph{Journal of Combinatorial Optimization} \textbf{31} (2016), 52--66.
+\href{https://doi.org/10.1007/s10878-014-9708-2}{doi:10.1007/s10878-014-9708-2}.
+\end{thebibliography}
+\end{document}
